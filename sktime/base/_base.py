@@ -65,6 +65,8 @@ from sklearn import clone
 from sklearn.base import BaseEstimator as _SklearnBaseEstimator
 
 from sktime import __version__ as SKTIME_VERSION
+
+_TAG_NOT_SET = object()
 from sktime.utils._estimator_html_repr import _HTMLDocumentationLinkMixin
 from sktime.utils.random_state import set_random_state
 
@@ -546,9 +548,9 @@ class TagAliaserMixin(_TagAliaserMixin):
         # no aliasing happened, i.e., tag_name is not in alias_dict
         # then: return value of tag_name as usual
         tag_val = super().get_class_tag(
-            tag_name=tag_name, tag_value_default=tag_value_default
+            tag_name=tag_name, tag_value_default=_TAG_NOT_SET
         )
-        return tag_val
+        return tag_val if tag_val is not _TAG_NOT_SET else tag_value_default
 
     def get_tag(self, tag_name, tag_value_default=None, raise_error=True):
         """Get tag value from instance, with tag level inheritance and overrides.
@@ -667,10 +669,10 @@ class TagAliaserMixin(_TagAliaserMixin):
         # then: return value of tag_name as usual
         tag_val = super().get_tag(
             tag_name=tag_name,
-            tag_value_default=tag_value_default,
+            tag_value_default=_TAG_NOT_SET,
             raise_error=raise_error,
         )
-        return tag_val
+        return tag_val if tag_val is not _TAG_NOT_SET else tag_value_default
 
     def set_tags(self, **tag_dict):
         """Set instance level tag overrides to given values.
